@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7b8ca">
+<title>Un mes contigo, Fernanda 💗</title>
+<style>
+:root{--pink:#ef7fa3;--rose:#c94e78;--ink:#633d50;--cream:#fff9fb;--line:#f6c5d4}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff0f5;color:var(--ink);font-family:Georgia,'Times New Roman',serif;overflow-x:hidden}
+button{font:inherit}
+.bg-glow{position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle at 12% 15%,#fff 0 3%,transparent 25%),radial-gradient(circle at 90% 70%,#ffd6e3 0 2%,transparent 28%);z-index:-1}
+.topbar{position:fixed;top:12px;right:12px;z-index:10}
+.music{border:1px solid #f4b6ca;background:#fffafc;color:#a73d67;border-radius:999px;padding:10px 14px;box-shadow:0 5px 18px #9d45651c;cursor:pointer;font:600 13px Arial}
+.hero{min-height:100svh;display:flex;align-items:center;justify-content:center;text-align:center;padding:80px 18px 48px;position:relative}
+.hero-inner{width:min(100%,720px)}
+.eyebrow{letter-spacing:3px;text-transform:uppercase;font:700 11px Arial;color:#bd6685}
+h1{font-size:clamp(46px,11vw,82px);line-height:.98;color:#c94e78;font-weight:500;margin:17px 0 12px}
+.sub{font-style:italic;font-size:clamp(16px,4vw,20px);color:#916074}
+.hero-art{width:min(100%,410px);display:block;margin:15px auto 4px;filter:drop-shadow(0 12px 14px #c95d7a20)}
+.scroll{display:inline-block;margin-top:16px;color:#b45c7d;text-decoration:none;font:12px Arial;letter-spacing:1px}
+.section{padding:72px 18px}
+.paper{width:min(100%,700px);margin:auto;background:#fffdfd;border:1px solid var(--line);border-radius:28px;padding:clamp(22px,6vw,48px);box-shadow:0 18px 55px #a84c6b13;position:relative}
+.paper:before{content:"";position:absolute;inset:9px;border:1px dashed #f2c2d1;border-radius:21px;pointer-events:none}
+.section-title{text-align:center;color:#c94e78;font-size:clamp(28px,7vw,40px);font-weight:500;margin:0 0 8px}
+.section-note{text-align:center;color:#a97889;font:13px Arial;margin:0 0 28px}
+.envelope-wrap{display:flex;justify-content:center;margin:25px 0 12px}
+.envelope{width:230px;height:150px;border:0;background:transparent;position:relative;cursor:pointer;filter:drop-shadow(0 10px 10px #b9507225);transition:.25s}
+.envelope:hover{transform:translateY(-5px)}
+.env-base{position:absolute;inset:25px 0 0;background:#f5a4bc;border-radius:8px}
+.env-left,.env-right{position:absolute;bottom:0;width:0;height:0;border-top:90px solid transparent;z-index:2}
+.env-left{left:0;border-left:115px solid #f7b4c8}
+.env-right{right:0;border-right:115px solid #ee91ad}
+.env-top{position:absolute;left:0;top:25px;width:0;height:0;border-left:115px solid transparent;border-right:115px solid transparent;border-top:76px solid #e77d9f;transform-origin:top;transition:transform .65s;z-index:3}
+.seal{position:absolute;z-index:4;left:96px;top:77px;color:#fff;font-size:30px}
+.letter{display:none;position:relative;z-index:1;text-align:left;line-height:1.9;font-size:16px;padding:12px 4px 0;animation:rise .7s ease}
+.letter h3{text-align:center;color:#c94e78;font-size:27px;font-weight:500;margin:8px 0 20px}
+.letter p{margin:0 0 14px}
+.signature{text-align:right;color:#c94e78;font-size:21px;font-style:italic;margin-top:20px}
+.open .env-top{transform:rotateX(180deg);z-index:0}
+.open .seal{opacity:0}
+.open .letter{display:block}
+.hint{text-align:center;color:#a97889;font:13px Arial}
+.close{display:none;margin:15px auto 0;border:0;border-radius:30px;padding:11px 20px;background:#c94e78;color:white;cursor:pointer}
+.open .close{display:block}
+.memories{width:min(100%,850px);margin:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.memory{background:#fff;border:1px solid #f5c5d4;border-radius:22px;padding:14px;text-align:center;box-shadow:0 9px 25px #a84c6b10}
+.memory svg{width:100%;height:auto;display:block;border-radius:14px;background:#fff0f5}
+.memory h3{font-size:17px;color:#c94e78;font-weight:500;margin:12px 0 5px}
+.memory p{font:12px/1.5 Arial;color:#956c7d;margin:0}
+.end{text-align:center;padding:62px 18px 85px}
+.end .big-heart{font-size:42px;color:#e66d94;animation:pulse 1.7s infinite}
+.end h2{font-size:clamp(28px,7vw,42px);font-weight:500;color:#c94e78;margin:12px 0}
+.end p{color:#956c7d;font-style:italic}
+footer{text-align:center;padding:0 15px 28px;color:#b38a99;font:11px Arial}
+.float{position:fixed;bottom:-35px;color:#ef86a7;opacity:.55;pointer-events:none;animation:float 12s linear infinite;z-index:-1}
+@keyframes float{to{transform:translateY(-110vh) rotate(35deg);opacity:0}}
+@keyframes rise{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{50%{transform:scale(1.16)}}
+@media(max-width:600px){.memories{grid-template-columns:1fr;max-width:330px}.section{padding:48px 14px}.hero{padding-top:90px}.paper{padding:24px 20px}.letter{font-size:15px}}
+</style>
+</head>
+<body>
+<div class="bg-glow"></div>
+<div class="topbar"><button class="music" id="musicBtn">♫ Activar música</button></div>
+
+<header class="hero">
+ <div class="hero-inner">
+  <div class="eyebrow">Una pequeña historia de amor</div>
+  <h1>Un mes<br>contigo</h1>
+  <div class="sub">Para mi Fernanda, con todo mi cariño ♡</div>
+  <svg class="hero-art" viewBox="0 0 420 300" role="img" aria-label="Ilustración romántica de dos personajes tiernos bajo un arco de flores">
+   <defs><linearGradient id="bg" x2="0" y2="1"><stop stop-color="#ffe5ed"/><stop offset="1" stop-color="#fff8fa"/></linearGradient></defs>
+   <ellipse cx="210" cy="264" rx="150" ry="17" fill="#efb4c7" opacity=".35"/>
+   <path d="M70 230 Q80 30 210 42 Q340 30 350 230" fill="none" stroke="#eaa0b8" stroke-width="9" stroke-linecap="round"/>
+   <g fill="#fff" stroke="#eaa0b8" stroke-width="2">
+    <circle cx="95" cy="112" r="12"/><circle cx="84" cy="99" r="8"/><circle cx="108" cy="99" r="8"/><circle cx="84" cy="124" r="8"/><circle cx="108" cy="124" r="8"/>
+    <circle cx="325" cy="112" r="12"/><circle cx="314" cy="99" r="8"/><circle cx="336" cy="99" r="8"/><circle cx="314" cy="124" r="8"/><circle cx="336" cy="124" r="8"/>
+   </g>
+   <g transform="translate(110 120)">
+    <path d="M20 67 Q-2 22 24 0 Q49 -15 75 8 Q94 40 72 74Z" fill="#25232c"/>
+    <ellipse cx="48" cy="48" rx="35" ry="39" fill="#ffd8c4" stroke="#68454b" stroke-width="2"/>
+    <path d="M13 34 Q13 -6 50 2 Q84 0 84 38 Q65 18 52 17 Q33 31 13 34" fill="#25232c"/>
+    <path d="M27 7 Q12 -6 5 7 Q15 19 29 14 M59 8 Q75 -7 87 7 Q75 20 60 15" fill="#ed5d87" stroke="#b83e69" stroke-width="2"/>
+    <circle cx="37" cy="48" r="3" fill="#45313a"/><circle cx="60" cy="48" r="3" fill="#45313a"/>
+    <path d="M42 61 Q49 67 56 61" fill="none" stroke="#bd657a" stroke-width="2" stroke-linecap="round"/>
+    <path d="M20 83 Q48 70 76 83 L91 137 L5 137Z" fill="#ed6d95" stroke="#68454b" stroke-width="2"/>
+   </g>
+   <g transform="translate(220 130)">
+    <path d="M13 45 Q7 0 49 0 Q91 0 84 48 L75 76 L20 76Z" fill="#292833"/>
+    <ellipse cx="49" cy="48" rx="34" ry="38" fill="#ffd8c4" stroke="#68454b" stroke-width="2"/>
+    <path d="M15 37 Q18 -5 56 5 Q84 10 83 37 Q58 22 44 22 Q29 31 15 37" fill="#292833"/>
+    <circle cx="38" cy="48" r="3" fill="#45313a"/><circle cx="60" cy="48" r="3" fill="#45313a"/>
+    <path d="M42 61 Q49 67 56 61" fill="none" stroke="#bd657a" stroke-width="2" stroke-linecap="round"/>
+    <path d="M19 84 Q49 72 78 84 L91 137 L5 137Z" fill="#6e637d" stroke="#68454b" stroke-width="2"/>
+   </g>
+   <path d="M203 128 C187 108 160 124 176 145 L203 169 L230 145 C246 124 219 108 203 128Z" fill="#ef6f99"/>
+   <g fill="#e98baa"><path d="M48 180 l5 12 12 5 -12 5 -5 12 -5 -12 -12 -5 12 -5Z"/><path d="M365 178 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4Z"/></g>
+  </svg>
+  <a class="scroll" href="#carta">BAJA PARA DESCUBRIR TU SORPRESA ↓</a>
+ </div>
+</header>
+
+<section class="section" id="carta">
+ <div class="paper" id="paper">
+  <h2 class="section-title">Una carta para ti</h2>
+  <p class="section-note">Hay palabras que merecen abrirse despacito…</p>
+  <div class="envelope-wrap">
+   <button class="envelope" id="openBtn" aria-label="Abrir la carta">
+    <span class="env-base"></span><span class="env-left"></span><span class="env-right"></span><span class="env-top"></span><span class="seal">♥</span>
+   </button>
+  </div>
+  <p class="hint" id="hint">Toca el sobre para leer tu cartita 💌</p>
+  <article class="letter">
+   <h3>Para mi Fernanda ❤️</h3>
+   <p>Mi niña bonita, hoy cumplimos nuestro primer mes y quiero decirte lo feliz que me hace tenerte en mi vida.</p>
+   <p>Quizás un mes parezca poquito tiempo, pero para mí ha sido suficiente para darme cuenta de lo especial que eres. Gracias por cada sonrisa, cada conversación, cada momento y cada pequeño detalle que compartimos.</p>
+   <p>No sé qué nos espera en el futuro, pero sí sé que quiero seguir creando recuerdos bonitos contigo, seguir conociéndote y demostrarte lo mucho que significas para mí.</p>
+   <p>Eres una personita muy especial y espero que este sea solamente el primero de muchos meses juntos.</p>
+   <p><strong>¡Feliz primer mes, mi Fernanda! Te quiero muchísimo. ❤️</strong></p>
+   <div class="signature">Con cariño,<br>Tu Dayro 💌</div>
+  </article>
+  <button class="close" id="closeBtn">Cerrar la carta</button>
+ </div>
+</section>
+
+<section class="section">
+ <h2 class="section-title">Pequeños detalles, grandes recuerdos</h2>
+ <p class="section-note">Tres dibujitos para celebrar nuestro primer mes ♡</p>
+ <div class="memories">
+  <article class="memory">
+   <svg viewBox="0 0 220 160" role="img" aria-label="Ramo de flores rosadas">
+    <rect width="220" height="160" rx="14" fill="#fff0f5"/><path d="M110 145 Q95 100 65 70 M110 145 Q125 95 153 70 M110 145 L110 65" fill="none" stroke="#79a77d" stroke-width="5"/>
+    <g fill="#f28bad"><circle cx="65" cy="62" r="13"/><circle cx="51" cy="62" r="10"/><circle cx="79" cy="62" r="10"/><circle cx="65" cy="48" r="10"/><circle cx="65" cy="76" r="10"/><circle cx="153" cy="62" r="13"/><circle cx="139" cy="62" r="10"/><circle cx="167" cy="62" r="10"/><circle cx="153" cy="48" r="10"/><circle cx="153" cy="76" r="10"/><circle cx="110" cy="48" r="13"/><circle cx="96" cy="48" r="10"/><circle cx="124" cy="48" r="10"/><circle cx="110" cy="34" r="10"/><circle cx="110" cy="62" r="10"/></g><g fill="#ffe6a3"><circle cx="65" cy="62" r="5"/><circle cx="153" cy="62" r="5"/><circle cx="110" cy="48" r="5"/></g><path d="M88 111 Q65 98 58 112 Q76 128 102 124 M132 111 Q155 98 162 112 Q144 128 118 124" fill="#9bc99b"/>
+   </svg>
+   <h3>Flores para ti</h3><p>Porque mereces detalles bonitos todos los días.</p>
+  </article>
+  <article class="memory">
+   <svg viewBox="0 0 220 160" role="img" aria-label="Dos tazas de chocolate caliente">
+    <rect width="220" height="160" rx="14" fill="#fff0f5"/><path d="M48 74 Q48 54 67 54 H112 V111 Q110 129 80 129 Q48 128 48 108Z" fill="#f3a3ba" stroke="#9b526b" stroke-width="3"/><path d="M112 69 H125 Q146 69 140 91 Q137 105 112 102" fill="none" stroke="#9b526b" stroke-width="7"/><path d="M118 74 Q118 54 137 54 H182 V111 Q180 129 150 129 Q118 128 118 108Z" fill="#d5b4ce" stroke="#82627e" stroke-width="3"/><path d="M182 69 H194 Q211 69 204 91 Q201 105 182 102" fill="none" stroke="#82627e" stroke-width="7"/><path d="M74 45 Q61 32 75 20 M92 45 Q79 32 93 20 M145 45 Q132 32 146 20 M163 45 Q150 32 164 20" fill="none" stroke="#e6a2b6" stroke-width="4" stroke-linecap="round"/><path d="M88 77 C80 67 66 78 75 88 L88 100 L101 88 C110 78 96 67 88 77Z" fill="#fff"/>
+   </svg>
+   <h3>Momentos juntos</h3><p>Lo sencillo se vuelve especial cuando lo compartimos.</p>
+  </article>
+  <article class="memory">
+   <svg viewBox="0 0 220 160" role="img" aria-label="Regalo rosa con un lazo">
+    <rect width="220" height="160" rx="14" fill="#fff0f5"/><rect x="48" y="66" width="124" height="76" rx="8" fill="#ef8eac"/><rect x="40" y="54" width="140" height="25" rx="7" fill="#f5b1c5"/><rect x="101" y="54" width="18" height="88" fill="#fff0f5"/><path d="M110 57 C63 55 68 16 95 28 Q109 34 110 57 M110 57 C157 55 152 16 125 28 Q111 34 110 57" fill="#e45f8c" stroke="#b74770" stroke-width="3"/><path d="M110 57 L110 142" stroke="#fff" stroke-width="2" opacity=".7"/>
+   </svg>
+   <h3>Una sorpresa</h3><p>Un pequeño regalo para celebrar nuestro primer mes.</p>
+  </article>
+ </div>
+</section>
+
+<section class="end">
+ <div class="big-heart">♥</div>
+ <h2>Y esto recién comienza…</h2>
+ <p>Por muchos recuerdos bonitos más, Fernanda.</p>
+ <div style="font-size:25px;color:#d66f91">♡ ✿ ♡</div>
+</section>
+<footer>Hecho con cariño por Dayro · Un mes contigo · 2026</footer>
+
+<script>
+const paper=document.getElementById('paper'),hint=document.getElementById('hint');
+document.getElementById('openBtn').addEventListener('click',()=>{paper.classList.add('open');hint.textContent='Esta cartita es solo para ti, Fer. 💗';});
+document.getElementById('closeBtn').addEventListener('click',()=>{paper.classList.remove('open');hint.textContent='Toca el sobre para leer tu cartita 💌';});
+for(let i=0;i<22;i++){let e=document.createElement('span');e.className='float';e.textContent=['♥','✿','♡'][i%3];e.style.left=Math.random()*100+'%';e.style.fontSize=(12+Math.random()*20)+'px';e.style.animationDuration=(9+Math.random()*11)+'s';e.style.animationDelay=(-Math.random()*18)+'s';document.body.appendChild(e);}
+
+// Melodía original sencilla creada en el navegador. Pulsa el botón para iniciar el audio.
+let audioCtx=null, playing=false, timer=null, step=0;
+const notes=[523.25,659.25,783.99,659.25,587.33,698.46,783.99,698.46,523.25,587.33,659.25,587.33,493.88,587.33,659.25,523.25];
+function note(freq,when,duration){
+ const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();
+ osc.type='sine';osc.frequency.value=freq;gain.gain.setValueAtTime(0.0001,when);
+ gain.gain.exponentialRampToValueAtTime(0.075,when+.04);
+ gain.gain.exponentialRampToValueAtTime(0.0001,when+duration);
+ osc.connect(gain);gain.connect(audioCtx.destination);osc.start(when);osc.stop(when+duration+.03);
+}
+function tick(){if(!playing)return;const now=audioCtx.currentTime;note(notes[step%notes.length],now,.42);if(step%4===0)note(notes[(step+4)%notes.length]/2,now,.65);step++;timer=setTimeout(tick,430);}
+const musicBtn=document.getElementById('musicBtn');
+musicBtn.addEventListener('click',async()=>{
+ if(!playing){
+  const AC=window.AudioContext||window.webkitAudioContext;
+  if(!AC){musicBtn.textContent='Audio no disponible';return;}
+  audioCtx=audioCtx||new AC();await audioCtx.resume();playing=true;musicBtn.textContent='Ⅱ Pausar música';tick();
+ }else{playing=false;clearTimeout(timer);if(audioCtx)await audioCtx.suspend();musicBtn.textContent='♫ Activar música';}
+});
+</script>
+</body>
+</html>
